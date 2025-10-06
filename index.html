@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Rent Receipt Generator</title>
+        <link rel="stylesheet" href="style.css">
+        <link href="https://fonts.googleapis.com/css2?family=Bitcount+Single+Ink:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    </head>
+
+    <body>
+        <main class="container">
+            <form id="form-panel">
+                <div class="title">Generate Rent Receipt</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tenantName">Tenant Name</label>
+                        <input type="text" id="tenantName" name="tenantName" required maxlength="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="landlordName">Landlord Name</label>
+                        <input type="text" id="landlordName" name="landlordName" required maxlength="50">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required maxlength="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required maxlength="11" placeholder="+1(___) ___-____">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class = "form-group">
+                        <label for ="address">Property/Address</label>
+                        <input type="text" id="address" name="address" required maxlength="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="unit">Unit</label>
+                        <input type="text" id="unit" name="unit" required maxlength="10">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="amount">Amount (USD)</label>
+                        <input type="number" id="amount" name="amount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentdate">Payment Date</label>
+                        <input type="date" id="paymentdate" name="paymentdate" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="startofrentperiod">Rent Period From</label>
+                        <input type="date" id="startofrentperiod" name="startofrentperiod" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="endofrentperiod">to</label>
+                        <input type="date" id="endofrentperiod" name="endofrentperiod" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="paymentmethod">Payment Method</label>
+                        <select id="paymentmethod" name="paymentmethod" required>
+                            <option value="online">Online</option>
+                            <option value="cash">Cash</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="receiptid">Receipt ID</label>
+                        <input type="text" id="receiptid" name="receiptid" required maxlength="10">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <input type="text" id="notes" name="notes" maxlength="100">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="signature">Signature</label>
+                        <input type="text" id="signature" name="signature" maxlength="50">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="generatebtn">
+                        <span class="material-symbols-outlined">contract</span> Generate Receipt
+                    </button>
+                    <button type="button" id="printbtn">
+                        <span class="material-symbols-outlined">print</span> Print
+                    </button>
+                    <button type="button" id="savebtn">
+                        <span class="material-symbols-outlined">save</span> Save
+                    </button>
+                </div>
+            </form>
+            <aside class="preview-panel" aria-live="polite">
+                <!-- Preview will be generated here -->
+                <div id="receiptcard" class="receipt-card hidden"></div>
+            </aside>
+        </main>
+        
+    </body>
+</html>
